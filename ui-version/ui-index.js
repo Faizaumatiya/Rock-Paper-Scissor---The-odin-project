@@ -13,24 +13,21 @@ const p = document.querySelector("p");
 mainDiv.appendChild(h1);
 mainDiv.appendChild(p);
 
-//button creation:
+function createButton(bttnElement, bttnName) {
+  bttnElement.textContent = bttnName;
+  bttnElement.style.color = "#666";
+  bttnElement.style.fontSize = "20px";
+  mainDiv.appendChild(bttnElement);
+}
+
 const rockButton = document.createElement("button");
-rockButton.textContent = "ROCK";
-rockButton.style.color = "#666";
-rockButton.style.fontSize = "20px";
-mainDiv.appendChild(rockButton);
+createButton(rockButton, "ROCK");
 
 const paperButton = document.createElement("button");
-paperButton.textContent = "PAPER";
-paperButton.style.color = "#666";
-paperButton.style.fontSize = "20px";
-mainDiv.appendChild(paperButton);
+createButton(paperButton, "PAPER");
 
 const scissorButton = document.createElement("button");
-scissorButton.textContent = "SCISSORS";
-scissorButton.style.color = "#666";
-scissorButton.style.fontSize = "20px";
-mainDiv.appendChild(scissorButton);
+createButton(scissorButton, "SCISSORS");
 
 const divChoice = document.createElement("div");
 divChoice.classList.add("text-div");
@@ -63,58 +60,51 @@ resultDiv.appendChild(h2round);
 const h2winner = document.createElement("h2");
 resultDiv.appendChild(h2winner);
 
-rockButton.addEventListener("click", () => {
-  countClicks++;
-  if (countClicks <= 5) {
-    console.log("countClicks - " + countClicks);
-    ul.appendChild(liYourChoice);
-    liYourChoice.textContent = "rock";
-    const humanSelection = getHumanChoice();
-    liYourChoice.textContent = "Your choice: " + humanSelection;
-    ul.appendChild(liCompChoice);
-    const compSelection = getComputerChoice();
-    liCompChoice.textContent = "Computer choice: " + compSelection;
-    playRound(humanSelection, compSelection);
-    h2round.textContent = " round " + countClicks + " is complete.";
+function chooseWinner() {
+  h1result.textContent = "";
+  if (humanScore > computerScore) {
+    h2winner.textContent = "You win! with first 5 points";
+  } else if (humanScore < computerScore) {
+    h2winner.textContent = "Computer wins with first 5 points";
   } else {
-    chooseWinner();
+    h2winner.textContent = "It's a draw! no one wins";
   }
+}
+function disableAllBttns() {
+  rockButton.disabled = true;
+  paperButton.disabled = true;
+  scissorButton.disabled = true;
+}
+
+function bttnEventListener(bttnType) {
+  countClicks++;
+
+  console.log("countClicks - " + countClicks);
+  ul.appendChild(liYourChoice);
+  liYourChoice.textContent = bttnType;
+  const humanSelection = getHumanChoice();
+  liYourChoice.textContent = "Your choice: " + humanSelection;
+  ul.appendChild(liCompChoice);
+  const compSelection = getComputerChoice();
+  liCompChoice.textContent = "Computer choice: " + compSelection;
+  playRound(humanSelection, compSelection);
+  h2round.textContent = " round " + countClicks + " is complete.";
+  if (humanScore === 5 || computerScore === 5) {
+    chooseWinner();
+    disableAllBttns();
+  }
+}
+
+rockButton.addEventListener("click", () => {
+  bttnEventListener("rock");
 });
 
 paperButton.addEventListener("click", () => {
-  countClicks++;
-  if (countClicks <= 5) {
-    console.log("countClicks - " + countClicks);
-    ul.appendChild(liYourChoice);
-    liYourChoice.textContent = "paper";
-    const humanSelection = getHumanChoice();
-    liYourChoice.textContent = "Your choice: " + humanSelection;
-    ul.appendChild(liCompChoice);
-    const compSelection = getComputerChoice();
-    liCompChoice.textContent = "Computer choice: " + compSelection;
-    playRound(humanSelection, compSelection);
-    h2round.textContent = " round " + countClicks + " is complete.";
-  } else {
-    chooseWinner();
-  }
+  bttnEventListener("paper");
 });
 
 scissorButton.addEventListener("click", () => {
-  countClicks++;
-  if (countClicks <= 5) {
-    console.log("countClicks - " + countClicks);
-    ul.appendChild(liYourChoice);
-    liYourChoice.textContent = "scissors";
-    const humanSelection = getHumanChoice();
-    liYourChoice.textContent = "Your choice: " + humanSelection;
-    ul.appendChild(liCompChoice);
-    const compSelection = getComputerChoice();
-    liCompChoice.textContent = "Computer choice: " + compSelection;
-    playRound(humanSelection, compSelection);
-    h2round.textContent = " round " + countClicks + " is complete.";
-  } else {
-    chooseWinner();
-  }
+  bttnEventListener("scissors");
 });
 
 //to get human Choice
@@ -145,53 +135,38 @@ function getComputerChoice() {
     return "scissors";
   }
 }
+function showScores() {
+  pScoresHuman.textContent = "Your score is: " + humanScore;
+  pScoresComp.textContent = "Computer score is: " + computerScore;
+}
 
 function playRound(humanChoice, computerChoice) {
   if (humanChoice === "paper" && computerChoice === "rock") {
     h1result.textContent = "You win! Paper beats Rock";
     humanScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else if (humanChoice === "rock" && computerChoice === "scissors") {
-    h1result.textContent = "You win! rock beats scissors";
+    h1result.textContent = "You win! Rock beats Scissors";
     humanScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else if (humanChoice === "scissors" && computerChoice === "paper") {
-    h1result.textContent = "you win! scissors beats paper";
+    h1result.textContent = " You win! Scissors beats Paper ";
     humanScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else if (humanChoice === "rock" && computerChoice === "paper") {
-    h1result.textContent = "you lose! paper beats rock";
+    h1result.textContent = "You lose! Paper beats Rock";
     computerScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else if (humanChoice === "paper" && computerChoice === "scissors") {
-    h1result.textContent = "you lose! scissor beats paper";
+    h1result.textContent = "You lose! Scissors beats Paper";
     computerScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else if (humanChoice === "scissors" && computerChoice === "rock") {
-    h1result.textContent = "you lose! rock beats scissors";
+    h1result.textContent = "You lose! Rock beats Scissors";
     computerScore++;
-    pScoresHuman.textContent = "Your score is: " + humanScore;
-    pScoresComp.textContent = "Computer score is: " + computerScore;
+    showScores();
   } else {
     h1result.textContent = "Draw!";
-  }
-}
-
-function chooseWinner() {
-  liCompChoice.textContent = " ";
-  liYourChoice.textContent = " ";
-  h1result.textContent = " ";
-  h2round.textContent = "Game over!";
-  if (humanScore > computerScore) {
-    h2winner.textContent = "You win!";
-  } else if (humanScore < computerScore) {
-    h2winner.textContent = "Computer wins";
-  } else {
-    h2winner.textContent = "It's a draw! no one wins";
+    showScores();
   }
 }

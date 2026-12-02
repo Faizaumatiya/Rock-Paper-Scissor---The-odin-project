@@ -42,15 +42,15 @@ Unlike the original console-based version, players can now play the game by clic
 
 ### 1. Game Start
 
-![Game Start](./screenshots/game-start.png)
+![Game Start](ui-version/screenshots/game-start.png)
 
 ### 2. Gameplay
 
-![Gameplay](./screenshots/game-play.png)
+![Gameplay](ui-version/screenshots/game-play.png)
 
 ### 3. Game Over
 
-![Game Over](./screenshots/game-over.png)
+![Game Over](ui-version/screenshots/game-over.png)
 
 ## Acknowledgements
 
